@@ -6,14 +6,21 @@ form.addEventListener("submit", async event => {
   const button = form.querySelector("button");
   button.disabled = true;
   status.textContent = "Sending…";
+  let response;
   try {
-    const response = await fetch(form.action, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(form) });
-    const result = await response.json();
-    if (!response.ok || !result.success) throw new Error("not sent");
+    response = await fetch(form.action, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(form) });
+  } catch {
+    // The browser blocked the background request (an ad blocker, for example): post the form the ordinary way.
+    button.disabled = false;
+    form.submit();
+    return;
+  }
+  const result = await response.json().catch(() => ({}));
+  if (response.ok && result.success) {
     form.reset();
     status.textContent = "Thank you. Your message has been sent.";
-  } catch {
-    status.textContent = "Your message could not be sent. Please write to hello@brunodoran.com instead.";
+  } else {
+    status.textContent = `Your message could not be sent (code ${response.status}). Please write to hello@brunodoran.com instead.`;
   }
   button.disabled = false;
 });
