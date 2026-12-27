@@ -29,7 +29,7 @@ nav a{padding:11px 0;text-decoration:none;font-size:19px}
 nav a:hover,header .name:hover{text-decoration:underline}
 
 /* First screen */
-.hero{overflow:hidden;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:clamp(32px,6vw,88px);align-items:center;padding-top:clamp(20px,3vw,44px)}
+.hero{margin-top:-1px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:clamp(32px,6vw,88px);align-items:center;padding-top:clamp(20px,3vw,44px)}
 .hero img{border-radius:3px;box-shadow:0 26px 60px #0a152799;width:100%;max-width:440px;justify-self:end}
 .hero .sub{font-size:clamp(21px,2vw,25px);line-height:1.4;margin:18px 0 22px;color:#f7e9cb}
 .hero .lead{max-width:50ch}
