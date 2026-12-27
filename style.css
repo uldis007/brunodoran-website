@@ -4,7 +4,7 @@
 
 :root{color-scheme:light;--navy:#1f3557;--deep:#162842;--gold:#dcab4c;--paper:#f5f0e6;--ink:#1c2736;--soft:#4a5668;--rule:#d6cfc0}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:24px}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:#fff;color:var(--ink);font:400 20px/1.6 Serif4,Georgia,serif;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
 h1,h2,h3{font-family:Playfair,Georgia,serif;font-weight:700;line-height:1.12;margin:0;text-wrap:balance}
@@ -22,11 +22,13 @@ a{color:inherit;text-underline-offset:.18em}
 .paper{background:var(--paper)}
 
 /* Header */
-header{background:var(--navy);color:#fff;padding:22px max(24px,calc((100vw - 1160px)/2));display:flex;flex-wrap:wrap;gap:4px 32px;align-items:center;justify-content:space-between;font-family:Sans3,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:14px max(24px,calc((100vw - 1160px)/2));display:flex;flex-wrap:wrap;gap:4px 32px;align-items:center;justify-content:space-between;font-family:Sans3,Arial,sans-serif}
 header .name{font:700 26px/1.2 Playfair,Georgia,serif;text-decoration:none}
 nav{display:flex;flex-wrap:wrap;gap:0 28px}
 nav a{padding:11px 0;text-decoration:none;font-size:19px}
 nav a:hover,header .name:hover{text-decoration:underline}
+
+nav .cta{background:var(--gold);color:var(--deep);font-weight:600;padding:9px 22px;border-radius:8px;align-self:center}
 
 /* First screen */
 .hero{margin-top:-1px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:clamp(32px,6vw,88px);align-items:center;padding-top:clamp(20px,3vw,44px)}
@@ -82,6 +84,31 @@ nav a:hover,header .name:hover{text-decoration:underline}
 .social svg{width:28px;height:28px;flex:none;fill:var(--navy)}
 .mail{font:600 22px/1.4 Sans3,Arial,sans-serif;overflow-wrap:anywhere}
 
+/* Links at the end of each section */
+.next{display:flex;flex-wrap:wrap;gap:4px 36px;max-width:none;margin:clamp(32px,4vw,48px) 0 0;font:600 20px/1.4 Sans3,Arial,sans-serif}
+.next a{padding:10px 0;color:var(--navy)}
+.next a+a{font-weight:400}
+
+/* Family books */
+.gifts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(32px,5vw,64px);margin-top:clamp(28px,4vw,44px)}
+.gifts article{display:grid;grid-template-columns:150px minmax(0,1fr);gap:26px;align-items:start}
+.gifts img{border-radius:3px;box-shadow:0 8px 22px #1c273633}
+.gifts h3{font-size:24px;margin:6px 0 10px}
+.gifts p{margin:0 0 10px}
+.more{display:inline-block;padding:8px 0;font:600 20px/1.4 Sans3,Arial,sans-serif;color:var(--navy)}
+
+/* Contact form */
+form{margin-top:26px;font-family:Sans3,Arial,sans-serif}
+form label{display:block;font-weight:600;margin:18px 0 6px}
+form input,form textarea{display:block;width:100%;font:400 20px/1.4 Sans3,Arial,sans-serif;color:var(--ink);background:#fff;border:2px solid #8a93a1;border-radius:8px;padding:12px 14px}
+form textarea{resize:vertical}
+form .trap{position:absolute;left:-9999px;width:1px;height:1px}
+form button{margin-top:22px;font:600 21px/1.2 Sans3,Arial,sans-serif;background:var(--navy);color:#fff;border:0;border-radius:8px;padding:18px 30px;cursor:pointer}
+form button:hover{background:var(--deep)}
+form button:disabled{opacity:.6;cursor:default}
+.status{margin:16px 0 0;font-weight:600}
+.status:empty{display:none}
+
 /* Last call */
 .sill{display:block;width:100%;height:clamp(240px,38vw,520px);object-fit:cover;object-position:35% 60%}
 .last{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px clamp(32px,6vw,80px);align-items:center}
@@ -95,7 +122,19 @@ footer p{max-width:none;margin:0 0 4px}
  .hero,.author,.follow,.last{grid-template-columns:minmax(0,1fr)}
  .hero img{justify-self:start;max-width:min(330px,82%)}
  .author img{max-width:360px}
- .swap{grid-template-columns:minmax(0,1fr);gap:12px}
+ .swap,.gifts{grid-template-columns:minmax(0,1fr);gap:12px}
+ .gifts{gap:40px}
 }
-@media(max-width:620px){.parts{grid-template-columns:minmax(0,1fr)}nav{gap:0 22px}}
+@media(max-width:620px){
+ .parts{grid-template-columns:minmax(0,1fr)}
+ /* On a phone the name scrolls away and the menu row stays */
+ header{top:-44px;padding-bottom:8px}
+ nav{width:100%;justify-content:space-between;gap:0 8px}
+ nav a{font-size:18px}
+ nav .cta{padding:9px 14px}
+ html{scroll-padding-top:76px}
+ .gifts article{grid-template-columns:104px minmax(0,1fr);gap:18px}
+ form button{width:100%}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:360px){nav{gap:0 4px}nav a{font-size:16px}nav .cta{padding:9px 10px}}
