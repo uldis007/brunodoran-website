@@ -20,7 +20,7 @@ form.addEventListener("submit", async event => {
     form.reset();
     status.textContent = "Thank you. Your message has been sent.";
   } else {
-    status.textContent = `Your message could not be sent (code ${response.status}). Please write to hello@brunodoran.com instead.`;
+    status.textContent = `Your message could not be sent (code ${response.status}). Please try again later, or use one of the social media links on this page.`;
   }
   button.disabled = false;
 });
